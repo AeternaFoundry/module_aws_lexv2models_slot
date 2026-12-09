@@ -174,6 +174,10 @@ Optional:
                                     - value (required)
                                 - ssml_message (optional, block):
                                     - value (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
     - value_elicitation_setting (block):
         - default_value_specification (optional, block):
             - default_value_list (optional, block):
@@ -576,6 +580,11 @@ EOT
         })))
       })))
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
     value_elicitation_setting = optional(list(object({
       default_value_specification = optional(list(object({
         default_value_list = optional(list(object({

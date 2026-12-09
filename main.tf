@@ -460,6 +460,15 @@ resource "aws_lexv2models_slot" "lexv2models_slots" {
     }
   }
 
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
+
   dynamic "value_elicitation_setting" {
     for_each = each.value.value_elicitation_setting != null ? each.value.value_elicitation_setting : []
     content {
